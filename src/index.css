@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", system-ui;
+  --font-mono-pixel: "VT323", monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 1s ease;
+}
+
+/* Gradients for different periods */
+.bg-morning {
+  background: linear-gradient(180deg, #7dd3fc 0%, #fef08a 100%);
+}
+
+.bg-sunset {
+  background: linear-gradient(180deg, #ea580c 0%, #701a75 100%);
+}
+
+.bg-night {
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.pixel-number {
+  font-family: var(--font-pixel);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+/* Animations */
+@keyframes cloud-drift {
+  0% { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100vw + 100px)); }
+}
+
+.animate-cloud {
+  animation: cloud-drift 40s linear infinite;
+}
+
+@keyframes star-flicker {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-star {
+  animation: star-flicker var(--flicker-duration) ease-in-out infinite;
+}
+
+@keyframes sun-sink {
+  0% { transform: translateY(-50px); opacity: 0.8; }
+  100% { transform: translateY(100px); opacity: 0.2; }
+}
+
+.animate-sun {
+  animation: sun-sink 30s ease-in-out infinite alternate;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
